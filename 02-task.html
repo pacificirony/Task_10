@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 02</title>
+</head>
+
+<body>
+    <script>
+        /*
+        Задание:
+        Напишите сценарий, который вычисляет объем цилиндра по параметрам, 
+        которые вводит пользователь.
+        Для расчета используйте формулу - V=π*r*r*h
+        Разместите на странице два поля ввода - 
+        первое для радиуса цилиндра, второе для высоты цилиндра.
+        Объем цилиндра выведите в тело страницы.
+        */
+
+        let div_in = document.createElement("div")
+        let div_out = document.createElement("div")
+
+        let radius_input = document.createElement("input")
+        let height_input = document.createElement("input")
+        let sumbit_button = document.createElement("button")
+
+        radius_input.placeholder = "Введите радиус"
+        height_input.placeholder = "Ввдеите высоту"
+        sumbit_button.textContent = "Рассчитать объем цилиндра"
+
+        div_in.append(radius_input, height_input, sumbit_button)
+        document.body.append(div_in)
+
+
+        sumbit_button.addEventListener("click", click_handler)
+
+
+        function click_handler(){
+            let radius = Number(radius_input.value)
+            let height = Number(height_input.value)
+            radius_input.value = ""
+            height_input.value = ""
+            div_out.innerHTML = ""
+            let volume = Math.PI * radius * radius * height
+
+            let paragraph = document.createElement("p")
+            paragraph.textContent = volume
+            div_out.append(paragraph)
+            document.body.append(div_out)
+        }
+
+    </script>
+</body>
+
+</html>
